@@ -187,6 +187,307 @@
       border-radius: 10px;
     }
 
+    
+    /* =====================================
+       GGST VISUAL REDESIGN
+    ===================================== */
+    
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+    
+    body {
+      background:
+        radial-gradient(ellipse at 15% 0%, #3b171d 0%, transparent 45%),
+        #101014;
+      color: #f5f5f5;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px;
+      padding: 30px 16px;
+    }
+    
+    .container {
+      max-width: 1050px;
+      margin: auto;
+    }
+    
+    /* MAIN TITLE */
+    
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 55px;
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #ff414b;
+      text-shadow: 3px 3px 0 #6d171e;
+      margin-bottom: 0;
+    }
+    
+    .container > p {
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+    
+    /* PANELS */
+    
+    .panel {
+      position: relative;
+      background: linear-gradient(135deg, #25252c, #18181e);
+      border: 1px solid #44404a;
+      border-left: 5px solid #e63d48;
+      border-radius: 3px;
+      padding: 24px;
+      margin: 25px 0;
+      box-shadow: 0 8px 25px #0008;
+    }
+    
+    .panel h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ff525b;
+      border-bottom: 1px solid #48434a;
+      padding-bottom: 10px;
+    }
+    
+    /* MAIN STATISTICS */
+    
+    .stats {
+      gap: 15px;
+      margin-top: 25px;
+    }
+    
+    .stat {
+      background: linear-gradient(145deg, #303039, #1b1b22);
+      border: 1px solid #48434a;
+      border-bottom: 3px solid #e63d48;
+      border-radius: 3px;
+      padding: 20px 12px;
+      transition: transform 0.2s;
+    }
+    
+    .stat:hover {
+      transform: translateY(-4px);
+    }
+    
+    .stat p {
+      color: #aaa;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    
+    .stat h2 {
+      border: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 42px;
+      margin: 5px 0;
+    }
+    
+    /* FORM ELEMENTS */
+    
+    label {
+      color: #ff626b;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    
+    select, input {
+      background: #111116;
+      border: 1px solid #55515b;
+      border-radius: 3px;
+      padding: 14px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    
+    select:focus, input:focus {
+      outline: none;
+      border-color: #ff414b;
+      box-shadow: 0 0 8px #ff414b55;
+    }
+    
+    /* BUTTONS */
+    
+    button {
+      background: linear-gradient(110deg, #b9212d, #f0444d);
+      border: 1px solid #ff6970;
+      border-radius: 2px;
+      padding: 14px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+    
+    button:hover {
+      background: #ff5963;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px #e63d4855;
+    }
+    
+    /* CHARACTER PORTRAITS */
+    
+    .portrait {
+      background: radial-gradient(circle, #493039, #17171d);
+      border: 1px solid #59414a;
+      border-radius: 3px;
+      padding: 8px;
+      transition: 0.2s;
+    }
+    
+    .portrait:hover {
+      border-color: #ff525b;
+      transform: scale(1.03);
+    }
+    
+    /* MATCH HISTORY */
+    
+    .match {
+      background: #222229;
+      border-left: 3px solid #555;
+      margin: 8px 0;
+      padding: 15px;
+      transition: 0.2s;
+    }
+    
+    .match:hover {
+      background: #303039;
+      border-left-color: #ff414b;
+    }
+    
+    .win {
+      color: #55df8a;
+      font-weight: 700;
+    }
+    
+    .loss {
+      color: #ff6262;
+      font-weight: 700;
+    }
+    
+    .delete {
+      background: #393039;
+      border: 1px solid #8e4249;
+      font-size: 14px;
+      padding: 7px 12px;
+    }
+    
+    /* CHARACTER STATISTICS */
+    
+    .character-stat {
+      background: #222229;
+      border-bottom: 1px solid #45404a;
+      padding: 17px;
+      transition: 0.2s;
+    }
+    
+    .character-stat:hover {
+      background: #363039;
+      border-left: 4px solid #ff414b;
+    }
+    
+    .character-stat strong {
+      color: #ff626b;
+    }
+    
+    /* MATCHUP STATISTICS */
+    
+    .matchup-section {
+      background: #202027;
+      border: 1px solid #44404a;
+      border-left: 3px solid #e63d48;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    
+    .matchup-section h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 23px;
+      color: #ff525b;
+      text-transform: uppercase;
+      font-style: italic;
+    }
+    
+    .matchup-row {
+      padding: 13px 0;
+      border-bottom: 1px solid #393943;
+    }
+    
+    .matchup-row strong {
+      color: #eee;
+    }
+    
+    .matchup-row span {
+      color: #ff626b;
+      font-weight: 700;
+    }
+    
+    .matchup-bar {
+      background: #41414a;
+      border-radius: 2px;
+    }
+    
+    .matchup-fill {
+      background: linear-gradient(90deg, #a91f2a, #ff555e);
+      border-radius: 2px;
+    }
+    
+    /* MOBILE */
+    
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 12px;
+      }
+    
+      h1 {
+        font-size: 39px;
+      }
+    
+      .panel {
+        padding: 16px;
+      }
+    
+      .stat h2 {
+        font-size: 34px;
+      }
+    
+      .match {
+        flex-wrap: wrap;
+      }
+    }
+
+      .site-header {
+        padding: 15px 0 25px;
+      }
+      
+      .header-line {
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #ff414b, #70232c, transparent);
+        margin: 15px 0;
+      }
+      
+      .subtitle {
+        color: #888;
+        font-size: 12px;
+        letter-spacing: 3px;
+        font-weight: 700;
+      }
+    
+        
   </style>
 </head>
 
@@ -194,9 +495,12 @@
 
 <div class="container">
 
-  <h1>STRIVE//TRACK</h1>
-
-  <p>GUILTY GEAR -STRIVE- STATISTICS</p>
+  <header class="site-header">
+    <h1>STRIVE//TRACK</h1>
+    <p>GUILTY GEAR -STRIVE-</p>
+    <div class="header-line"></div>
+    <span class="subtitle">PERSONAL BATTLE DATABASE / EST. 2026</span>
+  </header>
 
   <!-- OVERALL STATISTICS -->
 
