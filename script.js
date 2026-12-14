@@ -399,3 +399,96 @@ form.addEventListener("submit", addMatch);
 // ==========================================
 
 render();
+
+
+// ==========================================
+// MATCHUP STATISTICS
+// ==========================================
+
+function renderMatchups() {
+
+  const container = document.getElementById("matchups");
+
+  if (!container) return;
+
+  container.replaceChildren();
+
+  // Get all characters used by the player
+  const playerCharacters = [
+    ...new Set(matches.map(m => m.character))
+  ];
+
+  playerCharacters.forEach(playerCharacter => {
+
+    const section = document.createElement("div");
+    section.className = "matchup-section";
+
+    const heading = document.createElement("h3");
+    heading.textContent = playerCharacter;
+
+    section.appendChild(heading);
+
+    // Find opponents faced while using this character
+    const opponents = [
+      ...new Set(
+        matches
+          .filter(m => m.character === playerCharacter)
+          .map(m => m.opponent)
+      )
+    ];
+
+    opponents.forEach(opponent => {
+
+      const matchupMatches = matches.filter(
+        m =>
+          m.character === playerCharacter &&
+          m.opponent === opponent
+      );
+
+      const wins = matchupMatches.filter(
+        m => m.result === "win"
+      ).length;
+
+      const losses = matchupMatches.filter(
+        m => m.result === "loss"
+      ).length;
+
+      const total = matchupMatches.length;
+
+      const rate = total
+        ? (wins / total * 100).toFixed(1)
+        : 0;
+
+      const row = document.createElement("div");
+      row.className = "matchup-row";
+
+      const name = document.createElement("strong");
+      name.textContent = opponent;
+
+      const stats = document.createElement("span");
+      stats.textContent =
+        `${wins}W / ${losses}L (${rate}%)`;
+
+      const bar = document.createElement("div");
+      bar.className = "matchup-bar";
+
+      const fill = document.createElement("div");
+      fill.className = "matchup-fill";
+      fill.style.width = `${rate}%`;
+
+      bar.appendChild(fill);
+
+      row.append(name, stats, bar);
+
+      section.appendChild(row);
+
+    });
+
+    container.appendChild(section);
+
+  });
+
+}
+
+
+renderMatchups();
