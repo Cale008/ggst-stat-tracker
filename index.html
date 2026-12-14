@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GGST Stat Tracker</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101116;
+      color: white;
+      padding: 30px 16px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    h1 { color: #ff5252; }
+
+    .panel {
+      background: #1c1e27;
+      border: 1px solid #343744;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: #292c38;
+      padding: 18px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat h2 {
+      color: #ff5252;
+      margin: 8px 0;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0;
+      border-radius: 6px;
+      border: 1px solid #444;
+      background: #292c38;
+      color: white;
+    }
+
+    button {
+      background: #e63d48;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover { background: #ff5963; }
+
+    .match {
+      padding: 12px;
+      border-bottom: 1px solid #444;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .win { color: #55df8a; }
+    .loss { color: #ff6262; }
+
+    .delete {
+      width: auto;
+      padding: 6px 10px;
+      margin: 0;
+    }
+
+    @media (max-width: 500px) {
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <h1>GGST STAT TRACKER</h1>
+  <p>Track your Guilty Gear Strive performance.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <p>Matches</p>
+      <h2 id="total">0</h2>
+    </div>
+    <div class="stat">
+      <p>Wins</p>
+      <h2 id="wins">0</h2>
+    </div>
+    <div class="stat">
+      <p>Win Rate</p>
+      <h2 id="rate">0%</h2>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Add Match</h2>
+
+    <form id="matchForm">
+      <input id="character" placeholder="Your character" required>
+      <input id="opponent" placeholder="Opponent character" required>
+
+      <select id="result">
+        <option value="win">Win</option>
+        <option value="loss">Loss</option>
+      </select>
+
+      <button type="submit">Add Match</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Match History</h2>
+    <div id="history">No matches recorded yet.</div>
+  </div>
+</div>
+
+<script>
+  let matches = JSON.parse(
+    localStorage.getItem("ggstMatches") || "[]"
+  );
+
+  const form = document.getElementById("matchForm");
+
+  function save() {
+    localStorage.setItem(
+      "ggstMatches",
+      JSON.stringify(matches)
+    );
+    render();
+  }
+
+  function addMatch(event) {
+    event.preventDefault();
+
+    matches.unshift({
+      character: document.getElementById("character").value,
+      opponent: document.getElementById("opponent").value,
+      result: document.getElementById("result").value,
+      date: new Date().toLocaleDateString()
+    });
+
+    form.reset();
+    save();
+  }
+
+  function deleteMatch(index) {
+    matches.splice(index, 1);
+    save();
+  }
+
+  function render() {
+    const wins = matches.filter(m => m.result === "win").length;
+    const total = matches.length;
+    const rate = total ? (wins / total * 100).toFixed(1) : 0;
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("wins").textContent = wins;
+    document.getElementById("rate").textContent = rate + "%";
+
+    const history = document.getElementById("history");
+
+    if (!total) {
+      history.textContent = "No matches recorded yet.";
+      return;
+    }
+
+    history.innerHTML = matches.map((m, i) => `
+      <div class="match">
+        <div>
+          <strong>${m.character}</strong> vs ${m.opponent}
+          <div class="${m.result}">
+            ${m.result.toUpperCase()} · ${m.date}
+          </div>
+        </div>
+        <button class="delete" onclick="deleteMatch(${i})">
+          Delete
+        </button>
+      </div>
+    `).join("");
+  }
+
+  form.addEventListener("submit", addMatch);
+  render();
+</script>
+</body>
+</html>
