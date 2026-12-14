@@ -487,6 +487,110 @@
         font-weight: 700;
       }
     
+      /* =====================================
+         GGST CHARACTER SELECT SCREEN
+      ===================================== */
+      
+      .fighter-select {
+        background: #15151b;
+        border: 1px solid #49404a;
+        border-top: 4px solid #e63d48;
+        padding: 18px;
+        margin: 20px 0;
+      }
+      
+      .fighter-select h3 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 30px;
+        font-style: italic;
+        color: #ff414b;
+        margin: 0;
+        letter-spacing: 2px;
+      }
+      
+      .fighter-select p {
+        color: #999;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 2px;
+      }
+      
+      .fighter-preview {
+        display: block;
+        width: 180px;
+        height: 210px;
+        object-fit: contain;
+        margin: 15px auto;
+        background: radial-gradient(circle, #4a252c, #111116);
+        border: 2px solid #ff414b;
+      }
+      
+      .character-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 20px;
+      }
+      
+      .fighter-card {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 5px;
+        background: #29252d;
+        border: 2px solid #49404a;
+        border-radius: 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        transition: 0.2s;
+      }
+      
+      .fighter-card img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        background: #1b1920;
+      }
+      
+      .fighter-card span {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+        color: white;
+        overflow-wrap: anywhere;
+      }
+      
+      .fighter-card:hover {
+        background: #493039;
+        border-color: #ff525b;
+        transform: translateY(-3px);
+      }
+      
+      .fighter-card.selected {
+        background: #55232b;
+        border: 3px solid #ff414b;
+        box-shadow: 0 0 14px #ff414b77;
+      }
+      
+      @media (max-width: 600px) {
+        .character-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 7px;
+        }
+      
+        .fighter-preview {
+          width: 150px;
+          height: 180px;
+        }
+      
+        .fighter-card span {
+          font-size: 12px;
+        }
+      }
+
         
   </style>
 </head>
