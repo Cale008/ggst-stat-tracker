@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character Profile | STRIVE TRACK</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 15px;
+      background: #101116;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #ff5252;
+      text-transform: uppercase;
+    }
+
+    .panel {
+      background: #1c1e27;
+      border: 1px solid #343744;
+      border-radius: 12px;
+      padding: 22px;
+      margin: 20px 0;
+    }
+
+    .portrait {
+      width: 100%;
+      height: 300px;
+      object-fit: contain;
+      background: #292c38;
+      border-radius: 10px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: #292c38;
+      padding: 18px;
+      border-radius: 8px;
+    }
+
+    .stat h2 {
+      color: #ff5252;
+      margin-bottom: 0;
+    }
+
+    .match {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #444;
+      gap: 10px;
+    }
+
+    .win { color: #55df8a; }
+    .loss { color: #ff6262; }
+
+    a {
+      color: #ff5252;
+      text-decoration: none;
+    }
+
+    @media (max-width: 500px) {
+      .portrait { height: 220px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <a href="index.html">← BACK TO DASHBOARD</a>
+
+  <div class="panel">
+    <p>CHARACTER PROFILE</p>
+    <h1 id="name">Loading...</h1>
+    <img id="portrait" class="portrait" alt="Character portrait">
+  </div>
+
+  <div class="panel">
+    <h2>Performance</h2>
+
+    <div class="stats">
+      <div class="stat">
+        Matches
+        <h2 id="total">0</h2>
+      </div>
+
+      <div class="stat">
+        Win Rate
+        <h2 id="rate">0%</h2>
+      </div>
+
+      <div class="stat">
+        Wins
+        <h2 id="wins">0</h2>
+      </div>
+
+      <div class="stat">
+        Losses
+        <h2 id="losses">0</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Recent Matches</h2>
+    <div id="history"></div>
+  </div>
+
+</div>
+
+<script src="characters.js"></script>
+
+<script>
+  const selected = localStorage.getItem("selectedCharacter");
+
+  const matches = JSON.parse(
+    localStorage.getItem("ggstMatches") || "[]"
+  );
+
+  const character = characters.find(
+    c => c.name === selected
+  );
+
+  const history = document.getElementById("history");
+
+  if (!character) {
+    document.getElementById("name").textContent =
+      "No character selected";
+
+    history.textContent =
+      "Return to the dashboard and select a character.";
+  } else {
+    const characterMatches = matches.filter(
+      m => m.character === character.name
+    );
+
+    const wins = characterMatches.filter(
+      m => m.result === "win"
+    ).length;
+
+    const losses = characterMatches.length - wins;
+
+    const rate = characterMatches.length
+      ? (wins / characterMatches.length * 100).toFixed(1)
+      : 0;
+
+    document.getElementById("name").textContent =
+      character.name;
+
+    document.getElementById("portrait").src =
+      `images/${character.slug}.png`;
+
+    document.getElementById("total").textContent =
+      characterMatches.length;
+
+    document.getElementById("wins").textContent = wins;
+    document.getElementById("losses").textContent = losses;
+
+    document.getElementById("rate").textContent =
+      rate + "%";
+
+    characterMatches.slice(0, 10).forEach(match => {
+      const row = document.createElement("div");
+      row.className = "match";
+
+      const opponent = document.createElement("span");
+      opponent.textContent = "VS " + match.opponent;
+
+      const result = document.createElement("span");
+      result.className = match.result;
+      result.textContent =
+        match.result.toUpperCase() + " · " + match.date;
+
+      row.append(opponent, result);
+      history.appendChild(row);
+    });
+
+    if (characterMatches.length === 0) {
+      history.textContent = "No matches recorded yet.";
+    }
+  }
+</script>
+
+</body>
+</html>
