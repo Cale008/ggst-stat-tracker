@@ -530,43 +530,64 @@
 
     <h2>Record Match</h2>
 
+    
     <form id="matchForm">
-
-      <label>Your Character</label>
-
-      <select id="character" required></select>
-
-      <img
-        id="characterPortrait"
-        class="portrait"
-        alt="Your character portrait"
-        style="display:none"
-      >
-
-      <label>Opponent Character</label>
-
-      <select id="opponent" required></select>
-
-      <img
-        id="opponentPortrait"
-        class="portrait"
-        alt="Opponent character portrait"
-        style="display:none"
-      >
-
+    
+      <!-- PLAYER 1 -->
+    
+      <div class="fighter-select">
+    
+        <h3>PLAYER 1</h3>
+        <p>SELECT YOUR FIGHTER</p>
+    
+        <img
+          id="characterPortrait"
+          class="fighter-preview"
+          alt="Selected player character"
+          style="display:none"
+        >
+    
+        <div id="playerGrid" class="character-grid"></div>
+    
+        <!-- Kept for compatibility with script.js -->
+        <select id="character" style="display:none"></select>
+    
+      </div>
+    
+      <!-- PLAYER 2 -->
+    
+      <div class="fighter-select">
+    
+        <h3>PLAYER 2</h3>
+        <p>SELECT YOUR OPPONENT</p>
+    
+        <img
+          id="opponentPortrait"
+          class="fighter-preview"
+          alt="Selected opponent"
+          style="display:none"
+        >
+    
+        <div id="opponentGrid" class="character-grid"></div>
+    
+        <!-- Kept for compatibility with script.js -->
+        <select id="opponent" style="display:none"></select>
+    
+      </div>
+    
+      <!-- MATCH RESULT -->
+    
       <label>Match Result</label>
-
+    
       <select id="result">
-
         <option value="win">Victory</option>
-
         <option value="loss">Defeat</option>
-
       </select>
-
-      <button type="submit">Save Match</button>
-
+    
+      <button type="submit">SAVE MATCH</button>
+    
     </form>
+
 
   </div>
 
