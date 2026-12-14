@@ -7,7 +7,7 @@ const characters = [
   { name: "Chipp Zanuff", slug: "Chipp_Zanuff" },
   { name: "Potemkin", slug: "Potemkin" },
   { name: "Faust", slug: "Faust" },
-  { name: "Millia Rage", slug: "Millia-Rage" },
+  { name: "Millia Rage", slug: "Millia_Rage" },
   { name: "Zato-1", slug: "Zato_1" },
   { name: "Ramlethal Valentine", slug: "Ramlethal_Valentine" },
   { name: "Leo Whitefang", slug: "Leo_Whitefang" },
