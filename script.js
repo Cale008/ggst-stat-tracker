@@ -234,10 +234,13 @@ function addMatch(event) {
   // RESET FORM
 
   form.reset();
-
+  
   updatePortrait("character", "characterPortrait");
-
   updatePortrait("opponent", "opponentPortrait");
+  
+  document.querySelectorAll(".fighter-card").forEach(card => {
+    card.classList.remove("selected");
+  });
 
 
   // SAVE MATCH
