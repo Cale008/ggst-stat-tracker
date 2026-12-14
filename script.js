@@ -59,6 +59,72 @@ function populateCharacters(select) {
 populateCharacters(characterSelect);
 populateCharacters(opponentSelect);
 
+// ==========================================
+// GGST CHARACTER SELECT GRID
+// ==========================================
+
+function renderCharacterGrid(select, gridId) {
+
+  const grid = document.getElementById(gridId);
+
+  grid.replaceChildren();
+
+  characters.forEach(character => {
+
+    const card = document.createElement("button");
+
+    card.type = "button";
+    card.className = "fighter-card";
+
+    card.addEventListener("click", () => {
+
+      // Update the hidden dropdown
+      select.value = character.name;
+
+      // Update the selected portrait
+      if (select.id === "character") {
+        updatePortrait("character", "characterPortrait");
+      } else {
+        updatePortrait("opponent", "opponentPortrait");
+      }
+
+      // Highlight selected fighter
+      grid.querySelectorAll(".fighter-card").forEach(item => {
+        item.classList.remove("selected");
+      });
+
+      card.classList.add("selected");
+
+    });
+
+    const img = document.createElement("img");
+
+    img.src = `images/${character.slug}.png`;
+    img.alt = character.name;
+
+    img.onerror = () => {
+      img.style.visibility = "hidden";
+    };
+
+    const name = document.createElement("span");
+
+    name.textContent = character.name;
+
+    card.append(img, name);
+
+    grid.appendChild(card);
+
+  });
+
+}
+
+
+// CREATE BOTH CHARACTER GRIDS
+
+renderCharacterGrid(characterSelect, "playerGrid");
+
+renderCharacterGrid(opponentSelect, "opponentGrid");
+
 
 // ==========================================
 // CHARACTER PORTRAITS
